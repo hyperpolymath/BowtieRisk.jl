@@ -63,9 +63,11 @@ reviewers immediately runnable examples.
 
 == Honest Caveats
 
-* The package is listed at 72% completion in TOPOLOGY.md. ABI/FFI directories
-  (`src/abi/`, `ffi/zig/`) exist as structural stubs but contain no implemented
-  Idris2 proofs or Zig bindings yet.
+* The package is listed at 72% completion in TOPOLOGY.md. The ABI/FFI directories
+  (`src/abi/`, `ffi/zig/`) hold the project template's example seam, not an
+  interface of this package: nothing in `src/BowtieRisk.jl` uses them. The Idris2
+  modules type-check, and their proofs are the template's own (the result-code
+  table and one example struct layout). `ffi/zig/src/main.zig` does not compile.
 * No uncertainty propagation on input probabilities (only on barrier distributions).
 * `load_simple_csv` is a thin utility; it does not handle quoted fields or
   multi-line values.
@@ -107,7 +109,9 @@ reviewers immediately runnable examples.
   reporting, JSON I/O, templates, and schema generation.
 
 | `src/abi/`
-| Idris2 ABI definitions directory — currently scaffolded, not yet populated.
+| The template's Idris2 ABI modules (`Abi/Types.idr`, `Abi/Layout.idr`,
+  `Abi/Foreign.idr`) and their package file `abi.ipkg`. They type-check; none
+  describes this package yet.
 
 | `test/runtests.jl`
 | Property-level unit tests: constructs a two-threat, two-consequence model;
