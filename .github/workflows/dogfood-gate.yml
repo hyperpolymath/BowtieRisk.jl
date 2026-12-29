@@ -33,7 +33,7 @@ jobs:
           fi
       - name: Validate DEED manifests
         if: steps.detect.outputs.count > 0
-        uses: hyperpolymath/deed-ecosystem/validate-action@4ff521ae48bac639c8258fd4da1b73101988e1f1 # main
+        uses: hyperpolymath/deed-ecosystem/validate-action@be028e3c7893c4681b74ca253e4054b9766aad1f # main
         with:
           path: '.'
           strict: 'false'
